@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# pjstyle
 
-## Getting Started
+nono.sh-inspired Next.js design system — monospace, sharp corners, terracotta accent — with ShadCN theming and a `/stylethis` Claude Code command.
 
-First, run the development server:
+## What this is
+
+A Next.js + Tailwind + ShadCN project pre-configured with the [nono.sh](https://nono.sh/) aesthetic:
+
+- **GeistMono as the default body font** — not just for code
+- **Sharp corners everywhere** — `--radius: 0`, globally enforced
+- **Single accent color** — terracotta `#e8734a`, used sparingly
+- **Warm off-white / near-black backgrounds** with hairline borders
+- **Light and dark mode** — initialises to system preference, one-click toggle
+- **ShadCN** for accessibility primitives (focus, ARIA, keyboard nav), fully re-themed
+
+## Using in a new project
+
+If you use Claude Code, run `/stylethis` from any Next.js + Tailwind + ShadCN project and it will copy the design system in automatically.
+
+For manual setup see [USAGE.md](USAGE.md).
+
+## Stack
+
+- [Next.js](https://nextjs.org/) (App Router)
+- [Tailwind CSS](https://tailwindcss.com/) v4
+- [ShadCN](https://ui.shadcn.com/) (Nova preset, Radix base)
+- [Geist](https://vercel.com/font) (via `next/font/google`)
+- [next-themes](https://github.com/pacocoursey/next-themes)
+- [Lucide](https://lucide.dev/) icons
+
+## Components
+
+### Custom (`components/nono/`)
+
+| Component | Description |
+|---|---|
+| `Eyebrow` | Small uppercase label above a heading |
+| `Divider` | Hairline separator |
+| `Section` | Content wrapper — `max-w-4xl`, `mx-auto`, `px-6 py-20` |
+| `Terminal` | Dark-bg code/terminal block with optional prompt prefix |
+| `InlineCode` | Inline code span |
+| `ThemeToggle` | Sun/moon toggle, system-preference default |
+| `SocialLink` | Icon-only link with tooltip |
+| `SpecialButton` | Outlined link button with icon + label |
+| `NavBar` | Layout primitive with Left / Center / Right slots |
+| `HouseStyleNavBar` | Prescriptive nav — pass props, get nono style |
+
+### ShadCN (pre-installed and themed)
+
+Button, Badge, Separator, Card, Dialog, DropdownMenu, NavigationMenu, Sheet, Tooltip
+
+## Demo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` — the home page shows every component named and rendered.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Docs
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [USAGE.md](USAGE.md) — full manual: setup, components, theming, gotchas
+- [NEXT_STEPS.md](NEXT_STEPS.md) — planned `npx pjstyle init` CLI
